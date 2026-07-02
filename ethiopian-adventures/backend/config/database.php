@@ -1,0 +1,25 @@
+<?php
+class Database {
+    private $host = "localhost";
+    private $db_name = "ethiopian_adventures";
+    private $username = "root";
+    private $password = "Hab@54927846";
+    public $conn;
+
+    public function getConnection() {
+        $this->conn = null;
+        try {
+            $this->conn = new PDO(
+                "mysql:host=" . $this->host . ";dbname=" . $this->db_name, 
+                $this->username, 
+                $this->password
+            );
+            $this->conn->exec("set names utf8");
+            $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        } catch(PDOException $exception) {
+            error_log("Database error: " . $exception->getMessage());
+            return null;
+        }
+        return $this->conn;
+    }
+}
